@@ -1,0 +1,62 @@
+<div class="modal fade pl-modal" id="applyModal" tabindex="-1" aria-labelledby="applyModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="applyModalLabel">Apply — {{ job.title }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="applicationForm" method="post" action="{% url 'job_apply' job.pk %}" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        <div class="modal-body">
+          <p class="text-muted small mb-3">{{ job.company.name }} · {{ job.location }}</p>
+
+          <div class="mb-3">
+            <label class="form-label" for="id_full_name">Full name</label>
+            {{ form.full_name }}
+            {% if form.full_name.errors %}<div class="invalid-feedback d-block">{{ form.full_name.errors.0 }}</div>{% endif %}
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="id_email">Email</label>
+              {{ form.email }}
+              {% if form.email.errors %}<div class="invalid-feedback d-block">{{ form.email.errors.0 }}</div>{% endif %}
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label" for="id_phone">Phone</label>
+              {{ form.phone }}
+              {% if form.phone.errors %}<div class="invalid-feedback d-block">{{ form.phone.errors.0 }}</div>{% endif %}
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="id_portfolio_url">Portfolio / LinkedIn (optional)</label>
+            {{ form.portfolio_url }}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="id_skills">Your skills</label>
+            {{ form.skills }}
+            {% if form.skills.errors %}<div class="invalid-feedback d-block">{{ form.skills.errors.0 }}</div>{% endif %}
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="id_resume">Resume</label>
+            {{ form.resume }}
+            <div class="form-text">PDF or Word, up to 5MB.</div>
+            {% if form.resume.errors %}<div class="invalid-feedback d-block">{{ form.resume.errors.0 }}</div>{% endif %}
+          </div>
+
+          <div class="mb-1">
+            <label class="form-label" for="id_cover_letter">Cover letter</label>
+            {{ application_form.cover_letter }}
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn pl-btn-gold">Submit application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

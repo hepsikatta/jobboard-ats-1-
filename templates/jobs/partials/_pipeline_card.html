@@ -1,0 +1,18 @@
+<div class="pl-kcard" data-app-id="{{ application.pk }}">
+  <div class="pl-kcard__name">{{ application.candidate.full_name }}</div>
+  <div class="pl-kcard__job">{{ application.job.title }} · {{ application.job.company.name }}</div>
+  {% if application.candidate.resume %}
+    <a href="{{ application.candidate.resume.url }}" target="_blank" rel="noopener" class="pl-mono" style="font-size: 0.72rem; color: var(--teal); display: inline-block; margin-bottom: 8px;">📄 View resume</a>
+  {% endif %}
+  <div class="pl-kcard__actions">
+    {% for code, label in status_choices %}
+      {% if code != application.status %}
+        <button type="button" class="pl-kbtn"
+                data-url="{% url 'update_status' application.pk %}"
+                data-status="{{ code }}">
+          → {{ label|truncatechars:16 }}
+        </button>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>

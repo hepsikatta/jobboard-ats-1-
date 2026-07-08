@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Pipeline — Job Board & ATS{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<nav class="pl-nav">
+  <div class="pl-nav__inner">
+    <a class="pl-nav__brand" href="{% url 'job_list' %}">
+      <span class="pl-nav__mark" aria-hidden="true">
+        <span class="pl-dot pl-dot--1"></span><span class="pl-dot pl-dot--2"></span><span class="pl-dot pl-dot--3"></span>
+      </span>
+      Pipeline
+    </a>
+    <div class="pl-nav__links">
+      <a href="{% url 'job_list' %}" class="{% if request.resolver_match.url_name == 'job_list' %}is-active{% endif %}">Job Board</a>
+      {% if user.is_authenticated and user.is_staff %}
+        <a href="{% url 'recruiter_dashboard' %}" class="{% if request.resolver_match.url_name == 'recruiter_dashboard' %}is-active{% endif %}">Recruiter Dashboard</a>
+        <a href="{% url 'admin:logout' %}">Sign out</a>
+      {% else %}
+        <a href="{% url 'admin:login' %}?next={% url 'recruiter_dashboard' %}">Recruiter Sign In</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+{% if messages %}
+  <div class="pl-messages">
+    {% for message in messages %}
+      <div class="pl-toast pl-toast--{{ message.tags }}" role="status">{{ message }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="pl-footer">
+  <div class="pl-footer__inner">
+    <span>Pipeline — a job board & applicant tracking system.</span>
+    <span class="pl-footer__meta">Built with Django · Bootstrap 5</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

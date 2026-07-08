@@ -1,0 +1,37 @@
+{% load static %}
+<article class="pl-card"
+     data-title="{{ job.title }}"
+     data-location="{{ job.location }}"
+     data-type="{{ job.job_type }}"
+     data-skills="{{ job.required_skills }}"
+     style="animation-delay: {{ forloop.counter0|default:0 }}00ms">
+  <div class="pl-card__top">
+    <div>
+      <div class="pl-card__company">{{ job.company.name }}</div>
+      <h3 class="pl-card__title">{{ job.title }}</h3>
+    </div>
+    <img class="pl-card__logo" src="{{ job.company.logo_url }}" alt="{{ job.company.name }} logo">
+  </div>
+
+  <div class="d-flex gap-2 flex-wrap">
+    {% if job.is_remote %}
+      <span class="pl-badge pl-badge--remote">Remote</span>
+    {% else %}
+      <span class="pl-badge pl-badge--onsite">{{ job.location }}</span>
+    {% endif %}
+    {% if job.deadline_soon %}
+      <span class="pl-badge pl-badge--deadline">Closing soon</span>
+    {% endif %}
+  </div>
+
+  <div class="pl-card__skills">
+    {% for skill in job.skills_list|slice:":5" %}
+      <span class="pl-tag">{{ skill }}</span>
+    {% endfor %}
+  </div>
+
+  <div class="pl-card__footer">
+    <span class="pl-card__salary pl-mono">{{ job.salary_range }}</span>
+    <a class="pl-card__cta" href="{% url 'job_detail' job.pk %}">View role →</a>
+  </div>
+</article>

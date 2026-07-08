@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Pipeline — Find your next role{% endblock %}
+
+{% block content %}
+<section class="pl-hero">
+  <div class="pl-hero__inner">
+    <span class="pl-hero__eyebrow">● Live pipeline · {{ total_open_roles }} open roles</span>
+    <h1 class="pl-hero__title">Every application, <em>tracked from first click to offer.</em></h1>
+    <p class="pl-hero__subtitle">
+      Search open roles by skill and location, apply in seconds, and watch your application
+      move through the hiring pipeline in real time.
+    </p>
+
+    <div class="pl-track" aria-hidden="true">
+      <div class="pl-track__stages">
+        <div class="pl-track__line"></div>
+        <div class="pl-track__fill"></div>
+        <div class="pl-track__stage">
+          <span class="pl-track__node"></span>
+          <span class="pl-track__label">Applied</span>
+        </div>
+        <div class="pl-track__stage">
+          <span class="pl-track__node"></span>
+          <span class="pl-track__label">Under Review</span>
+        </div>
+        <div class="pl-track__stage">
+          <span class="pl-track__node"></span>
+          <span class="pl-track__label">Shortlisted</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pl-hero__stats">
+      <div>
+        <div class="pl-hero__stat-value pl-mono">{{ total_open_roles }}</div>
+        <div class="pl-hero__stat-label">Open Roles</div>
+      </div>
+      <div>
+        <div class="pl-hero__stat-value pl-mono">{{ total_companies }}</div>
+        <div class="pl-hero__stat-label">Hiring Companies</div>
+      </div>
+      <div>
+        <div class="pl-hero__stat-value pl-mono">4</div>
+        <div class="pl-hero__stat-label">Pipeline Stages</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pl-filters">
+  <div class="pl-filters__card">
+    <div class="pl-filters__row">
+      <input type="text" id="jobSearch" class="form-control" placeholder="Search by job title or skill…" style="flex: 2; min-width: 200px;">
+      <input type="text" id="locationFilter" class="form-control" placeholder="Location" style="flex: 1; min-width: 140px;">
+      <select id="typeFilter" class="form-select" style="flex: 1; min-width: 150px;">
+        <option value="">All job types</option>
+        {% for code, label in job_types %}
+          <option value="{{ code }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    {% if skill_cloud %}
+    <div class="pl-chips">
+      {% for skill in skill_cloud %}
+        <span class="pl-chip" data-skill="{{ skill }}">{{ skill }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<section class="pl-section">
+  <div class="pl-section__head">
+    <h2 class="mb-0">Open roles</h2>
+    <span class="pl-section__count"><span id="resultCount">{{ jobs|length }}</span> showing</span>
+  </div>
+
+  {% if jobs %}
+    <div class="pl-grid">
+      {% for job in jobs %}
+        {% include "jobs/partials/_job_card.html" %}
+      {% endfor %}
+    </div>
+    <div class="pl-empty" id="emptyState" hidden>No roles match your filters — try widening your search.</div>
+
+    {% if is_paginated %}
+      <nav class="mt-4 d-flex justify-content-center gap-2">
+        {% if page_obj.has_previous %}
+          <a class="btn btn-outline-secondary btn-sm" href="?page={{ page_obj.previous_page_number }}">← Previous</a>
+        {% endif %}
+        <span class="align-self-center pl-mono small text-muted">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+          <a class="btn btn-outline-secondary btn-sm" href="?page={{ page_obj.next_page_number }}">Next →</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="pl-empty">No open roles right now. Check back soon, or ask a recruiter to post one.</div>
+  {% endif %}
+</section>
+{% endblock %}

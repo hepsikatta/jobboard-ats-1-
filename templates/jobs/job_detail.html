@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} · {{ job.company.name }} — Pipeline{% endblock %}
+
+{% block content %}
+<section class="pl-detail-hero">
+  <div class="pl-detail-hero__inner">
+    <a href="{% url 'job_list' %}" class="pl-mono" style="color: rgba(255,255,255,0.55); font-size:0.82rem;">← Back to job board</a>
+    <div class="d-flex align-items-center gap-3 mt-3">
+      <img class="pl-card__logo" src="{{ job.company.logo_url }}" alt="{{ job.company.name }} logo">
+      <div>
+        <div class="pl-mono" style="color: rgba(255,255,255,0.6); font-size: 0.82rem;">{{ job.company.name }} · {{ job.location }}</div>
+        <h1 class="mb-0" style="color:#fff; font-size: 1.8rem;">{{ job.title }}</h1>
+      </div>
+    </div>
+    <div class="d-flex gap-2 flex-wrap mt-3">
+      {% if job.is_remote %}<span class="pl-badge pl-badge--remote">Remote</span>{% else %}<span class="pl-badge pl-badge--onsite">{{ job.location }}</span>{% endif %}
+      <span class="pl-badge pl-badge--onsite">{{ job.get_job_type_display }}</span>
+      {% if job.deadline_soon %}<span class="pl-badge pl-badge--deadline">Closing soon</span>{% endif %}
+    </div>
+    <button type="button" class="pl-btn-gold border-0 mt-4" data-bs-toggle="modal" data-bs-target="#applyModal">
+      Apply for this role
+    </button>
+  </div>
+</section>
+
+<section class="pl-detail-body">
+  <div class="d-flex justify-content-between flex-wrap gap-3 mb-4 pb-3" style="border-bottom: 1px solid var(--line);">
+    <div>
+      <div class="text-muted small">Salary range</div>
+      <div class="pl-mono fw-medium">{{ job.salary_range }}</div>
+    </div>
+    <div>
+      <div class="text-muted small">Posted</div>
+      <div class="pl-mono fw-medium">{{ job.posted_date }}</div>
+    </div>
+    {% if job.application_deadline %}
+    <div>
+      <div class="text-muted small">Apply by</div>
+      <div class="pl-mono fw-medium">{{ job.application_deadline }}</div>
+    </div>
+    {% endif %}
+    <div>
+      <div class="text-muted small">Applicants so far</div>
+      <div class="pl-mono fw-medium">{{ job.applicant_count }}</div>
+    </div>
+  </div>
+
+  <h5>About the role</h5>
+  <p style="white-space: pre-line;">{{ job.description }}</p>
+
+  <h5>Skills required</h5>
+  <div class="pl-card__skills">
+    {% for skill in job.skills_list %}
+      <span class="pl-tag">{{ skill }}</span>
+    {% endfor %}
+  </div>
+
+  <div class="mt-5">
+    <button type="button" class="pl-btn-gold border-0" data-bs-toggle="modal" data-bs-target="#applyModal">
+      Apply for this role
+    </button>
+  </div>
+</section>
+
+{% include "jobs/partials/_application_modal.html" %}
+{% endblock %}
+
+{% block extra_js %}
+{% if open_modal %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    new bootstrap.Modal(document.getElementById('applyModal')).show();
+  });
+</script>
+{% endif %}
+{% endblock %}
